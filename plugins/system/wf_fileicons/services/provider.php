@@ -18,6 +18,11 @@ use Joomla\DI\ServiceProviderInterface;
 use Joomla\Event\DispatcherInterface;
 use Joomla\Plugin\System\WfFileIcons\Extension\FileIcons;
 
+// register the namespace if the namespace map is out of date, eg: after an install
+if (!class_exists(FileIcons::class)) {
+    \JLoader::registerNamespace('Joomla\\Plugin\\System\\WfFileIcons', __DIR__ . '/../src');
+}
+
 return new class() implements ServiceProviderInterface
 {
     public function register(Container $container)
