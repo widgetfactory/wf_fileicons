@@ -1,0 +1,5 @@
+/* File Icons - replace existing icon images */
+a.wf_file .wf_file_icon,
+a.jce_file .jce_icon {
+    display: none;
+}

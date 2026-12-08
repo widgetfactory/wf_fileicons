@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.joomla.org/schemas/json-schema/web_assets.json",
+  "name": "plg_system_wf_fileicons",
+  "version": "1.0.0",
+  "description": "File Icons",
+  "license": "GPL-2.0-or-later",
+  "assets": [
+    {
+      "name": "plg_system_wf_fileicons.style",
+      "description": "File link icons",
+      "type": "style",
+      "uri": "plg_system_wf_fileicons/fileicons.css"
+    },
+    {
+      "name": "plg_system_wf_fileicons.keep",
+      "description": "Keep existing icon images",
+      "type": "style",
+      "uri": "plg_system_wf_fileicons/fileicons-keep.css",
+      "dependencies": ["plg_system_wf_fileicons.style"]
+    },
+    {
+      "name": "plg_system_wf_fileicons.replace",
+      "description": "Replace existing icon images",
+      "type": "style",
+      "uri": "plg_system_wf_fileicons/fileicons-replace.css",
+      "dependencies": ["plg_system_wf_fileicons.style"]
+    },
+    {
+      "name": "plg_system_wf_fileicons.text",
+      "description": "Use the link colour for icons",
+      "type": "style",
+      "uri": "plg_system_wf_fileicons/fileicons-text.css",
+      "dependencies": ["plg_system_wf_fileicons.style"]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+/* File Icons - use the link colour */
+:root {
+    --wf-file-icon-color: currentColor;
+}

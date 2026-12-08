@@ -1,0 +1,6 @@
+/* File Icons - keep existing icon images */
+a.wf_file:has(.wf_file_icon)::before,
+a.jce_file:has(.jce_icon)::before {
+    content: none;
+    display: none;
+}
