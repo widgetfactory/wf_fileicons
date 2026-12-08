@@ -26,7 +26,7 @@ const types = [
 const links = ['a.wf_file[href]', 'a.jce_file[href]'];
 
 // links with this class have no icon
-const noicon = ':not(.wf-file-noicon)';
+const noicon = ':not(.wf_file_noicon)';
 
 function icon(name) {
     let svg = fs.readFileSync(path.join(svgDir, name + '.svg'), 'utf8');

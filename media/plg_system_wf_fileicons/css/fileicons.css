@@ -5,8 +5,8 @@ a.jce_file[href]::before {
     --wf-file-icon-type-color: #607d8b;
 }
 
-a.wf_file[href]:not(.wf-file-noicon)::before,
-a.jce_file[href]:not(.wf-file-noicon)::before {
+a.wf_file[href]:not(.wf_file_noicon)::before,
+a.jce_file[href]:not(.wf_file_noicon)::before {
     content: "";
     display: inline-block;
     width: var(--wf-file-icon-size, 1.25em);
@@ -513,8 +513,8 @@ a.jce_file[href*=".js#" i]::before {
 }
 
 @media (forced-colors: active) {
-    a.wf_file[href]:not(.wf-file-noicon)::before,
-    a.jce_file[href]:not(.wf-file-noicon)::before {
+    a.wf_file[href]:not(.wf_file_noicon)::before,
+    a.jce_file[href]:not(.wf_file_noicon)::before {
         forced-color-adjust: none;
         background-color: LinkText;
     }
