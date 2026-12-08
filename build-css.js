@@ -25,6 +25,9 @@ const types = [
 
 const links = ['a.wf_file[href]', 'a.jce_file[href]'];
 
+// links with this class have no icon
+const noicon = ':not(.wf-file-noicon)';
+
 function icon(name) {
     let svg = fs.readFileSync(path.join(svgDir, name + '.svg'), 'utf8');
 
@@ -53,9 +56,13 @@ const banner = '/*! File Icons | icons: Font Awesome Free 6 by @fontawesome - ht
 
 let css = banner;
 
+// the generic icon, at the same specificity as the file type rules that follow it
 css += links.map((a) => a + '::before').join(',\n') + ' {\n' +
     '    --wf-file-icon: ' + icon('file') + ';\n' +
     '    --wf-file-icon-type-color: #607d8b;\n' +
+    '}\n\n';
+
+css += links.map((a) => a + noicon + '::before').join(',\n') + ' {\n' +
     '    content: "";\n' +
     '    display: inline-block;\n' +
     '    width: var(--wf-file-icon-size, 1.25em);\n' +
@@ -79,14 +86,14 @@ types.forEach(([name, colour, exts]) => {
 });
 
 css += '@media (forced-colors: active) {\n' +
-    '    ' + links.map((a) => a + '::before').join(',\n    ') + ' {\n' +
+    '    ' + links.map((a) => a + noicon + '::before').join(',\n    ') + ' {\n' +
     '        forced-color-adjust: none;\n' +
     '        background-color: LinkText;\n' +
     '    }\n' +
     '}\n';
 
 const legacy = 'a.wf_file .wf_file_icon,\na.jce_file .jce_icon';
-const legacyLinks = 'a.wf_file:has(.wf_file_icon)::before,\na.jce_file:has(.jce_icon)::before';
+const legacyLinks = 'a.wf_file[href]' + noicon + ':has(.wf_file_icon)::before,\na.jce_file[href]' + noicon + ':has(.jce_icon)::before';
 
 const files = {
     'fileicons.css': css,

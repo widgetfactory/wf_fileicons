@@ -3,6 +3,10 @@ a.wf_file[href]::before,
 a.jce_file[href]::before {
     --wf-file-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 384 512'%3E%3Cpath d='M0 64C0 28.7 28.7 0 64 0H224V128c0 17.7 14.3 32 32 32H384V448c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V64zm384 64H256V0L384 128z'/%3E%3C/svg%3E");
     --wf-file-icon-type-color: #607d8b;
+}
+
+a.wf_file[href]:not(.wf-file-noicon)::before,
+a.jce_file[href]:not(.wf-file-noicon)::before {
     content: "";
     display: inline-block;
     width: var(--wf-file-icon-size, 1.25em);
@@ -509,8 +513,8 @@ a.jce_file[href*=".js#" i]::before {
 }
 
 @media (forced-colors: active) {
-    a.wf_file[href]::before,
-    a.jce_file[href]::before {
+    a.wf_file[href]:not(.wf-file-noicon)::before,
+    a.jce_file[href]:not(.wf-file-noicon)::before {
         forced-color-adjust: none;
         background-color: LinkText;
     }
