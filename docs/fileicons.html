@@ -8,13 +8,15 @@
     <!--
         Source document for the File Icons documentation page (URL to be decided, eg:
         https://www.joomlacontenteditor.net/support/documentation/plugins/file-icons).
-        Written for File Icons 1.0.0. Edit this file and copy the contents of <main> into the article.
+        Updated for File Icons 1.0.2. Edit this file and copy the contents of <main> into the article.
         The first two paragraphs of <main> can also be used as the download description.
 
         STILL NEEDED - see the TODO comments below:
           1. The download link in Installation.
           2. A screenshot of file links with icons.
           3. A screenshot of the plugin options.
+          4. The JCE Pro version that adds the Icon option to the File Manager.
+          5. A screenshot of the Icon option in the File Manager.
     -->
     <style>
         :root {
@@ -265,6 +267,24 @@
         <h3>Show in Editor</h3>
 
         <p>Show the icons in the JCE editor. Default is <em>Yes</em>.</p>
+
+        <h2>Removing the icon from a link</h2>
+
+        <!-- TODO: the JCE Pro version -->
+        <p>In JCE Pro x.x.x and later, the File Manager has an <strong>Icon</strong> option when this plugin is
+            installed and enabled. The option is checked for new links. To show a link without an icon, select the
+            link, open the File Manager, uncheck <strong>Icon</strong> and click <strong>Update</strong>.</p>
+
+        <!-- TODO: screenshot of the Icon option in the File Manager Layout options. -->
+
+        <p>Unchecking the option adds a <code>wf_file_noicon</code> class to the link, eg:</p>
+
+        <pre><code>&lt;a class="wf_file wf_file_noicon" href="images/report.pdf"&gt;&lt;span class="wf_file_text"&gt;Annual Report&lt;/span&gt;&lt;/a&gt;</code></pre>
+
+        <p>You can also add this class to a link yourself, eg: in the editor's Code view.</p>
+
+        <p>If the link has an icon image from an earlier version of JCE, unchecking the option also removes the
+            image.</p>
 
         <h2>Changing the icon size and colour</h2>
 
