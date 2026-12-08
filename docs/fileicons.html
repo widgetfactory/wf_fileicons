@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>File Icons Plugin Documentation</title>
+    <!--
+        Source document for the File Icons documentation page (URL to be decided, eg:
+        https://www.joomlacontenteditor.net/support/documentation/plugins/file-icons).
+        Written for File Icons 1.0.0. Edit this file and copy the contents of <main> into the article.
+        The first two paragraphs of <main> can also be used as the download description.
+
+        STILL NEEDED - see the TODO comments below:
+          1. The download link in Installation.
+          2. A screenshot of file links with icons.
+          3. A screenshot of the plugin options.
+    -->
+    <style>
+        :root {
+            color-scheme: light dark;
+            --text: #1a1a1a;
+            --muted: #5a5a5a;
+            --rule: #e0e0e0;
+            --code-bg: #f5f5f5;
+            --page: #fff;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --text: #e8e8e8;
+                --muted: #a8a8a8;
+                --rule: #3a3a3a;
+                --code-bg: #242424;
+                --page: #161616;
+            }
+        }
+
+        body {
+            margin: 0 auto;
+            padding: 2rem 1rem 4rem;
+            max-width: 46rem;
+            background: var(--page);
+            color: var(--text);
+            font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin: 0 0 1.5rem;
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            margin: 2.5rem 0 0.75rem;
+            padding-top: 0.75rem;
+            border-top: 1px solid var(--rule);
+        }
+
+        h3 {
+            font-size: 1.1rem;
+            margin: 2rem 0 0.5rem;
+        }
+
+        p {
+            margin: 0 0 1rem;
+        }
+
+        ul {
+            margin: 0 0 1rem;
+            padding-left: 1.25rem;
+        }
+
+        li {
+            margin-bottom: 0.35rem;
+        }
+
+        code {
+            background: var(--code-bg);
+            padding: 0.1em 0.35em;
+            border-radius: 3px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background: var(--code-bg);
+            padding: 1rem;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background: none;
+            padding: 0;
+        }
+
+        figure {
+            margin: 1.5rem 0;
+        }
+
+        figure img,
+        figure iframe {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid var(--rule);
+            border-radius: 4px;
+        }
+
+        figcaption {
+            margin-top: 0.5rem;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+    </style>
+    <style>
+        table {
+            border-collapse: collapse;
+            margin: 0 0 1rem;
+            width: 100%;
+        }
+
+        th,
+        td {
+            text-align: left;
+            vertical-align: top;
+            padding: 0.4rem 0.75rem 0.4rem 0;
+            border-bottom: 1px solid var(--rule);
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <h1>File Icons</h1>
+
+        <p>File Icons is a free Joomla plugin that adds a file type icon to links inserted with the JCE File Manager,
+            eg: a PDF icon for a link to a PDF file. Install the plugin and every file link on your site shows an icon,
+            with no CSS or template changes.</p>
+
+        <p>The icons are added with CSS, so your articles are not changed. The plugin loads its stylesheet only on
+            pages that have a file link, does not need Font Awesome or any other icon set in your template, and shows
+            the icons in the editor too.</p>
+
+        <p>JCE Pro 3.0.2 and later no longer inserts an icon image into file links. See <a
+                href="https://www.joomlacontenteditor.net/support/faq/editor/file-manager-icon-option-missing">File
+                Manager Icon option missing</a> for the reasons. This plugin is the easiest way to show file icons
+            again.</p>
+
+        <!-- TODO: screenshot of file links with icons, eg: a PDF, Word, Excel and Zip link in an article. -->
+
+        <h2>Requirements</h2>
+
+        <ul>
+            <li>Joomla 4, 5 or 6</li>
+            <li>JCE Pro, to insert file links with the File Manager. The icons are shown on your site without JCE.</li>
+        </ul>
+
+        <h2>Installation</h2>
+
+        <!-- TODO: download link -->
+        <p>Download the plugin, then install it using the <a
+                href="https://docs.joomla.org/Installing_an_extension">Joomla Extensions Installer</a>.</p>
+
+        <p>The plugin is enabled when it is installed. You do not need to do anything else.</p>
+
+        <h2>What it does</h2>
+
+        <p>The JCE File Manager adds a <code>wf_file</code> class to the links it inserts, eg:</p>
+
+        <pre><code>&lt;a class="wf_file" href="images/report.pdf"&gt;&lt;span class="wf_file_text"&gt;Annual Report&lt;/span&gt;&lt;/a&gt;</code></pre>
+
+        <p>The plugin shows an icon before the text of each of these links. The icon is selected from the file
+            extension in the link, so the link above shows a PDF icon. A link with a query string or anchor, eg:
+            <code>report.pdf?v=2</code> or <code>report.pdf#page=3</code>, shows the icon for its file type. Links
+            created with older versions of JCE, which have a <code>jce_file</code> class, also show an icon.</p>
+
+        <p>If you disable or remove the plugin, your links still work, but without the icon.</p>
+
+        <h3>File types</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Icon</th>
+                    <th>Extensions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>PDF</td>
+                    <td>pdf</td>
+                </tr>
+                <tr>
+                    <td>Word</td>
+                    <td>doc, docx, docm, dot, dotx, odt, rtf, pages</td>
+                </tr>
+                <tr>
+                    <td>Excel</td>
+                    <td>xls, xlsx, xlsm, xlt, xltx, ods, numbers</td>
+                </tr>
+                <tr>
+                    <td>CSV</td>
+                    <td>csv, tsv</td>
+                </tr>
+                <tr>
+                    <td>PowerPoint</td>
+                    <td>ppt, pptx, pps, ppsx, pot, potx, odp, key</td>
+                </tr>
+                <tr>
+                    <td>Archive</td>
+                    <td>zip, rar, 7z, gz, tgz, tar, bz2, xz</td>
+                </tr>
+                <tr>
+                    <td>Image</td>
+                    <td>jpg, jpeg, png, gif, webp, avif, svg, bmp, tif, tiff, heic, ico</td>
+                </tr>
+                <tr>
+                    <td>Audio</td>
+                    <td>mp3, wav, ogg, oga, m4a, aac, flac, wma</td>
+                </tr>
+                <tr>
+                    <td>Video</td>
+                    <td>mp4, m4v, webm, ogv, mov, avi, wmv, mkv, mpg, mpeg</td>
+                </tr>
+                <tr>
+                    <td>Text</td>
+                    <td>txt, md, log, odf, epub</td>
+                </tr>
+                <tr>
+                    <td>Code</td>
+                    <td>html, htm, xml, json, css, js</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p>Other file types show a generic file icon.</p>
+
+        <h2>Plugin Options</h2>
+
+        <p>The plugin options are in System &rarr; Plugins &rarr; System - File Icons. The default options suit most
+            sites.</p>
+
+        <!-- TODO: screenshot of the plugin options. -->
+
+        <h3>Load Stylesheet</h3>
+
+        <p>Load the stylesheet only on pages that have a file link, or on every page. Use <em>Always</em> if file links
+            are added to the page after it has loaded, eg: by ajax or javascript. Default is <em>When Needed</em>.</p>
+
+        <h3>Icon Colour</h3>
+
+        <p>Use a colour for each file type, eg: red for PDF, blue for Word, green for Excel, or use the colour of the
+            link text. Default is <em>File Type</em>.</p>
+
+        <h3>Existing Icons</h3>
+
+        <p>Links created with JCE 2.9 or earlier, or with JCE Pro 3.0.0 or 3.0.1, may already have an icon image. Default is <em>Keep</em>.</p>
+
+        <ul>
+            <li><strong>Keep</strong> shows the icon image and does not add a second icon.</li>
+            <li><strong>Replace</strong> hides the icon image and shows the new icon, so all your file links look the
+                same.</li>
+        </ul>
+
+        <h3>Show in Editor</h3>
+
+        <p>Show the icons in the JCE editor. Default is <em>Yes</em>.</p>
+
+        <h2>Changing the icon size and colour</h2>
+
+        <p>To change the size, spacing or colour of the icons, add this CSS to your template, eg: <code>user.css</code>
+            in Cassiopeia, and change the values:</p>
+
+        <pre><code>:root {
+    --wf-file-icon-size: 1em;       /* default 1.25em */
+    --wf-file-icon-spacing: 0.5em;  /* space between the icon and the link text, default 0.35em */
+    --wf-file-icon-color: #333;     /* one colour for all icons */
+}</code></pre>
+
+        <h2>Credits</h2>
+
+        <p>The file icons are from <a href="https://fontawesome.com">Font Awesome Free</a> by Fonticons, Inc., licensed
+            under <a href="https://fontawesome.com/license/free">CC BY 4.0</a>.</p>
+    </main>
+</body>
+
+</html>
