@@ -85,6 +85,10 @@ final class FileIcons extends CMSPlugin implements SubscriberInterface
     {
         $assets = ['style'];
 
+        if ($this->params->get('icons', 'all') === 'selected') {
+            $assets[] = 'selected';
+        }
+
         $assets[] = $this->params->get('existing_icons', 'keep') === 'replace' ? 'replace' : 'keep';
 
         if ($this->params->get('colour', 'type') === 'text') {

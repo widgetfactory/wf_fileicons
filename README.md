@@ -42,6 +42,9 @@ The plugin styles links with a `wf_file` class, and links with a `jce_file` clas
 
 ### Plugin Options
 
+#### Show Icons
+**All File Links** shows an icon on every file link, except links with a `wf_file_noicon` class. **Selected Links** shows an icon only on links with a `wf_file_showicon` class, and on links that already have an icon image from an earlier version of JCE. In JCE Pro 3.1.0 and later, the File Manager **Icon** option adds the right class for the selected mode.
+
 #### Load Stylesheet
 **When Needed** loads the stylesheet only on pages with a file link. **Always** loads it on every page. Use **Always** if icons are missing from content that is added to the page after it is rendered.
 

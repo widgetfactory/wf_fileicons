@@ -3,3 +3,9 @@ a.wf_file .wf_file_icon,
 a.jce_file .jce_icon {
     display: none;
 }
+
+a.wf_file[href]:not(.wf_file_noicon):has(.wf_file_icon)::before,
+a.jce_file[href]:not(.wf_file_noicon):has(.jce_icon)::before {
+    content: "";
+    display: inline-block;
+}

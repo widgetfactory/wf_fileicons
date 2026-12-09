@@ -8,15 +8,14 @@
     <!--
         Source document for the File Icons documentation page (URL to be decided, eg:
         https://www.joomlacontenteditor.net/support/documentation/plugins/file-icons).
-        Updated for File Icons 1.0.2. Edit this file and copy the contents of <main> into the article.
+        Updated for File Icons 1.0.3. Edit this file and copy the contents of <main> into the article.
         The first two paragraphs of <main> can also be used as the download description.
 
         STILL NEEDED - see the TODO comments below:
           1. The download link in Installation.
           2. A screenshot of file links with icons.
           3. A screenshot of the plugin options.
-          4. The JCE Pro version that adds the Icon option to the File Manager.
-          5. A screenshot of the Icon option in the File Manager.
+          4. A screenshot of the Icon option in the File Manager.
     -->
     <style>
         :root {
@@ -244,6 +243,19 @@
 
         <!-- TODO: screenshot of the plugin options. -->
 
+        <h3 id="show-icons">Show Icons</h3>
+
+        <p>Show an icon on every file link, or only on the links you select. Default is <em>All File Links</em>.</p>
+
+        <ul>
+            <li><strong>All File Links</strong> shows an icon on every file link. You can remove the icon from a link
+                with the File Manager <strong>Icon</strong> option.</li>
+            <li><strong>Selected Links</strong> shows an icon only on links where the File Manager
+                <strong>Icon</strong> option is checked. Links that already have an icon image from an earlier version
+                of JCE also keep an icon. Use this option if you used the Icon option in JCE 2.9 and do not want icons
+                added to your other file links.</li>
+        </ul>
+
         <h3>Load Stylesheet</h3>
 
         <p>Load the stylesheet only on pages that have a file link, or on every page. Use <em>Always</em> if file links
@@ -268,20 +280,34 @@
 
         <p>Show the icons in the JCE editor. Default is <em>Yes</em>.</p>
 
-        <h2>Removing the icon from a link</h2>
+        <h2>The Icon option in the File Manager</h2>
 
-        <!-- TODO: the JCE Pro version -->
-        <p>In JCE Pro x.x.x and later, the File Manager has an <strong>Icon</strong> option when this plugin is
-            installed and enabled. The option is checked for new links. To show a link without an icon, select the
-            link, open the File Manager, uncheck <strong>Icon</strong> and click <strong>Update</strong>.</p>
+        <p>In JCE Pro 3.1.0 and later, the File Manager has an <strong>Icon</strong> option when this plugin is
+            installed and enabled. To change the option for an existing link, select the link, open the File Manager,
+            check or uncheck <strong>Icon</strong> and click <strong>Update</strong>.</p>
 
         <!-- TODO: screenshot of the Icon option in the File Manager Layout options. -->
 
-        <p>Unchecking the option adds a <code>wf_file_noicon</code> class to the link, eg:</p>
+        <p>How the option works depends on the plugin's <a href="#show-icons">Show Icons</a> option.</p>
+
+        <h3>All File Links</h3>
+
+        <p>The option is checked for new links. Unchecking it adds a <code>wf_file_noicon</code> class to the link, eg:
+        </p>
 
         <pre><code>&lt;a class="wf_file wf_file_noicon" href="images/report.pdf"&gt;&lt;span class="wf_file_text"&gt;Annual Report&lt;/span&gt;&lt;/a&gt;</code></pre>
 
-        <p>You can also add this class to a link yourself, eg: in the editor's Code view.</p>
+        <h3>Selected Links</h3>
+
+        <p>The option is unchecked for new links. Checking it adds a <code>wf_file_showicon</code> class to the link,
+            eg:</p>
+
+        <pre><code>&lt;a class="wf_file wf_file_showicon" href="images/report.pdf"&gt;&lt;span class="wf_file_text"&gt;Annual Report&lt;/span&gt;&lt;/a&gt;</code></pre>
+
+        <p>Links inserted by uploading a file in the editor, or with the link form in the editor, do not have an icon.
+        </p>
+
+        <p>You can also add these classes to a link yourself, eg: in the editor's Code view.</p>
 
         <p>If the link has an icon image from an earlier version of JCE, unchecking the option also removes the
             image.</p>

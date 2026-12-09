@@ -92,7 +92,11 @@ css += '@media (forced-colors: active) {\n' +
     '    }\n' +
     '}\n';
 
+// only links with this class, or an icon from JCE 2.9, have an icon
+const showicon = ':not(.wf_file_showicon)';
+
 const legacy = 'a.wf_file .wf_file_icon,\na.jce_file .jce_icon';
+const legacyShow = 'a.wf_file[href]' + noicon + ':has(.wf_file_icon)::before,\na.jce_file[href]' + noicon + ':has(.jce_icon)::before';
 const legacyLinks = 'a.wf_file[href]' + noicon + ':has(.wf_file_icon)::before,\na.jce_file[href]' + noicon + ':has(.jce_icon)::before';
 
 const files = {
@@ -100,7 +104,9 @@ const files = {
     // links that still have an icon image from JCE 2.9 keep it and get no css icon
     'fileicons-keep.css': '/* File Icons - keep existing icon images */\n' + legacyLinks + ' {\n    content: none;\n    display: none;\n}\n',
     // hide the old icon images so every link uses the css icon
-    'fileicons-replace.css': '/* File Icons - replace existing icon images */\n' + legacy + ' {\n    display: none;\n}\n',
+    'fileicons-replace.css': '/* File Icons - replace existing icon images */\n' + legacy + ' {\n    display: none;\n}\n\n' + legacyShow + ' {\n    content: "";\n    display: inline-block;\n}\n',
+    // only show an icon on links selected with the Icon option
+    'fileicons-selected.css': '/* File Icons - selected links only */\n' + links.map((a) => a + showicon + '::before').join(',\n') + ' {\n    content: none;\n    display: none;\n}\n',
     'fileicons-text.css': '/* File Icons - use the link colour */\n:root {\n    --wf-file-icon-color: currentColor;\n}\n'
 };
 

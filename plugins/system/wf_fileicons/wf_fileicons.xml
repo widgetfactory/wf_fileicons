@@ -28,6 +28,11 @@
 	<config>
 		<fields name="params">
 			<fieldset name="basic">
+				<field name="icons" type="list" default="all" label="PLG_SYSTEM_WF_FILEICONS_ICONS" description="PLG_SYSTEM_WF_FILEICONS_ICONS_DESC">
+					<option value="all">PLG_SYSTEM_WF_FILEICONS_ICONS_ALL</option>
+					<option value="selected">PLG_SYSTEM_WF_FILEICONS_ICONS_SELECTED</option>
+				</field>
+
 				<field name="load_assets" type="list" default="auto" label="PLG_SYSTEM_WF_FILEICONS_LOAD_ASSETS" description="PLG_SYSTEM_WF_FILEICONS_LOAD_ASSETS_DESC">
 					<option value="auto">PLG_SYSTEM_WF_FILEICONS_LOAD_ASSETS_AUTO</option>
 					<option value="always">PLG_SYSTEM_WF_FILEICONS_LOAD_ASSETS_ALWAYS</option>

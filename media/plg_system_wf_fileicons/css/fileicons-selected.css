@@ -1,0 +1,6 @@
+/* File Icons - selected links only */
+a.wf_file[href]:not(.wf_file_showicon)::before,
+a.jce_file[href]:not(.wf_file_showicon)::before {
+    content: none;
+    display: none;
+}

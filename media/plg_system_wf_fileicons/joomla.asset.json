@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.joomla.org/schemas/json-schema/web_assets.json",
   "name": "plg_system_wf_fileicons",
-  "version": "1.0.1",
+  "version": "1.0.3",
   "description": "File Icons",
   "license": "GPL-2.0-or-later",
   "assets": [
@@ -23,6 +23,13 @@
       "description": "Replace existing icon images",
       "type": "style",
       "uri": "plg_system_wf_fileicons/fileicons-replace.css",
+      "dependencies": ["plg_system_wf_fileicons.style"]
+    },
+    {
+      "name": "plg_system_wf_fileicons.selected",
+      "description": "Only show icons on selected links",
+      "type": "style",
+      "uri": "plg_system_wf_fileicons/fileicons-selected.css",
       "dependencies": ["plg_system_wf_fileicons.style"]
     },
     {
