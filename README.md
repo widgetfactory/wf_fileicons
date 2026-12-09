@@ -20,6 +20,8 @@ JCE Pro 3.0.2 and later no longer inserts an icon image into file links. This pl
 
 is shown with a PDF icon before the link text. The icon is selected from the file extension in the link `href`. The article content is not changed, so if the plugin is disabled or removed, the links are still shown, but without the icon.
 
+By default every file link shows an icon. To show icons only on the links you select, set **Show Icons** to **Selected Links**.
+
 Icons are available for these file types:
 
 | Icon | Extensions |

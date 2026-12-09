@@ -136,7 +136,7 @@
 
         <p>File Icons is a free Joomla plugin that adds a file type icon to links inserted with the JCE File Manager,
             eg: a PDF icon for a link to a PDF file. Install the plugin and every file link on your site shows an icon,
-            with no CSS or template changes.</p>
+            with no CSS or template changes. You can also choose to show icons only on the links you select.</p>
 
         <p>The icons are added with CSS, so your articles are not changed. The plugin loads its stylesheet only on
             pages that have a file link, does not need Font Awesome or any other icon set in your template, and shows
@@ -174,6 +174,8 @@
             extension in the link, so the link above shows a PDF icon. A link with a query string or anchor, eg:
             <code>report.pdf?v=2</code> or <code>report.pdf#page=3</code>, shows the icon for its file type. Links
             created with older versions of JCE, which have a <code>jce_file</code> class, also show an icon.</p>
+
+        <p>To show icons only on some links, see the <a href="#show-icons">Show Icons</a> option.</p>
 
         <p>If you disable or remove the plugin, your links still work, but without the icon.</p>
 
@@ -307,10 +309,15 @@
         <p>Links inserted by uploading a file in the editor, or with the link form in the editor, do not have an icon.
         </p>
 
-        <p>You can also add these classes to a link yourself, eg: in the editor's Code view.</p>
+        <h3>Adding the classes yourself</h3>
 
-        <p>If the link has an icon image from an earlier version of JCE, unchecking the option also removes the
-            image.</p>
+        <p>You can also add <code>wf_file_noicon</code> or <code>wf_file_showicon</code> to a link yourself, eg: in the
+            editor's Code view.</p>
+
+        <h3>Links with an icon image</h3>
+
+        <p>If a link has an icon image from an earlier version of JCE, the Icon option is checked when you edit the
+            link. Unchecking the option removes the image.</p>
 
         <h2>Changing the icon size and colour</h2>
 
